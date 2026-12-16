@@ -3,9 +3,12 @@ import type {
   CraftingConfig,
   CraftingItem,
   CraftingPrimitive,
+  TrialReward,
 } from '../types/database';
 
 export const CONTENT_PACKAGE_SCHEMA_VERSION = '1.0.0';
+
+const VIDEO_EXT_RE = /\.(mp4|mov|webm|mkv|avi|m4v)(\?.*)?$/i;
 
 const VALID_PRIMITIVES = new Set<CraftingPrimitive>([
   'COLLECT',
@@ -19,7 +22,6 @@ const VALID_ASSET_TYPES = new Set([
   'item_art',
   'environment_bg',
   'photo',
-  'audio',
   'icon',
 ]);
 
@@ -33,10 +35,37 @@ export interface CraftingSolution {
 export interface ContentPackagePuzzle {
   puzzle_number: number;
   title: string;
+  story_intro?: string;
   prompt: string;
   crafting_config: CraftingConfig;
   crafting_solution: CraftingSolution;
+  trial_reward?: TrialReward;
   hints?: { tier: 1 | 2 | 3; title: string; content: string }[];
+}
+
+export interface ContentPackageWorld {
+  landmarks?: {
+    landmark_key: string;
+    title: string;
+    subtitle: string;
+    lore_description: string;
+    map_x: number;
+    map_y: number;
+  }[];
+  discoveries?: {
+    trigger_code: string;
+    title: string;
+    memory_date: string;
+    story_body: string;
+    photo_storage_path: string | null;
+  }[];
+  fragments?: {
+    fragment_number: number;
+    title: string;
+    inscription: string;
+    memory_note: string;
+    storage_path: string | null;
+  }[];
 }
 
 export interface ContentPackageV1 {
@@ -47,6 +76,7 @@ export interface ContentPackageV1 {
   assets: AssetRegistryEntry[];
   items: CraftingItem[];
   puzzles: ContentPackagePuzzle[];
+  world?: ContentPackageWorld;
 }
 
 export interface ContentValidationResult {
@@ -114,6 +144,9 @@ export function validateContentPackage(
 
     if (!VALID_ASSET_TYPES.has(asset.asset_type)) {
       errors.push(`Asset "${asset.asset_id}" has invalid asset_type "${String(asset.asset_type)}".`);
+    }
+    if (asset.url && VIDEO_EXT_RE.test(asset.url)) {
+      errors.push(`Video assets are not supported: asset "${asset.asset_id}" references "${asset.url}".`);
     }
     if (!asset.url && !asset.glyph_key) {
       errors.push(`Missing artwork: asset "${asset.asset_id}" has neither url nor glyph_key.`);
@@ -269,6 +302,24 @@ export function validateContentPackage(
       for (const [l, r] of conns) {
         if (!leftIds.has(l) || !rightIds.has(r)) {
           errors.push(`${label}: unsolvable CONNECT — pair [${l}, ${r}] not present in connect_pairs.`);
+        }
+      }
+    }
+
+    // Per-Trial Private Reward Check (letter or PNG/JPEG/WebP image only; no video)
+    if (puzzle.trial_reward) {
+      const tr = puzzle.trial_reward;
+      if (!['none', 'letter', 'image'].includes(tr.reward_type)) {
+        errors.push(`${label}: unsupported trial_reward.reward_type "${String(tr.reward_type)}".`);
+      }
+      if (tr.reward_type === 'letter' && !tr.reward_letter_body?.trim()) {
+        errors.push(`${label}: letter reward requires non-empty reward_letter_body.`);
+      }
+      if (tr.reward_type === 'image') {
+        if (!tr.reward_image_path?.trim()) {
+          errors.push(`${label}: image reward requires reward_image_path.`);
+        } else if (VIDEO_EXT_RE.test(tr.reward_image_path)) {
+          errors.push(`${label}: video files are not allowed for trial_reward.reward_image_path.`);
         }
       }
     }

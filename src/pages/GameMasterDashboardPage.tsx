@@ -25,6 +25,7 @@ import { supabase } from '../lib/supabase';
 import { BrassCompassBadge } from '../components/vintage/BrassCompassBadge';
 import { OrnamentalDivider } from '../components/vintage/OrnamentalDivider';
 import { GmContentManager } from '../components/gm/GmContentManager';
+import { ContentStudio } from '../components/gm/ContentStudio';
 import type { DispatchType, SessionStatus } from '../types/database';
 
 export function GameMasterDashboardPage() {
@@ -44,7 +45,7 @@ export function GameMasterDashboardPage() {
     refresh,
   } = useGameRealtime('game_master');
 
-  const [activeTab, setActiveTab] = useState<'live' | 'content'>('live');
+  const [activeTab, setActiveTab] = useState<'studio' | 'live' | 'content'>('studio');
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -295,6 +296,19 @@ export function GameMasterDashboardPage() {
           aria-label="Game Master Sections"
         >
           <button
+            id="gm-tab-studio"
+            type="button"
+            onClick={() => setActiveTab('studio')}
+            className={`rounded-lg px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors ${
+              activeTab === 'studio'
+                ? 'btn-brass'
+                : 'border border-[#c7a052]/30 bg-[#0c1913]/80 text-[#e2c27a] hover:border-[#e2c27a]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Content Studio
+          </button>
+          <button
             id="gm-tab-live"
             type="button"
             onClick={() => setActiveTab('live')}
@@ -305,7 +319,7 @@ export function GameMasterDashboardPage() {
             }`}
           >
             <Radio className="w-3.5 h-3.5" />
-            Live Control &amp; Telemetry
+            Session &amp; Progress
           </button>
           <button
             id="gm-tab-content"
@@ -318,11 +332,19 @@ export function GameMasterDashboardPage() {
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" />
-            Content, Answers &amp; Hints Manager
+            Legacy Text Editor
           </button>
         </nav>
 
-        {activeTab === 'content' ? (
+        {activeTab === 'studio' ? (
+          <ContentStudio
+            sessionId={session.id}
+            sessionStatus={session.status}
+            onPublished={async () => {
+              await refresh();
+            }}
+          />
+        ) : activeTab === 'content' ? (
           <GmContentManager
             chapters={chapters}
             puzzles={puzzles}

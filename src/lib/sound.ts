@@ -40,7 +40,25 @@ export function setSoundMuted(muted: boolean): void {
   }
 }
 
+export function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function triggerHaptic(pattern: number | number[]): void {
+  if (typeof navigator === 'undefined') return;
+  if (isSoundMuted() || prefersReducedMotion()) return;
+  if (typeof navigator.vibrate === 'function') {
+    try {
+      navigator.vibrate(pattern);
+    } catch {
+      // ignore unsupported browser vibration errors
+    }
+  }
+}
+
 export function playBrassClick(): void {
+  triggerHaptic(8);
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -58,6 +76,7 @@ export function playBrassClick(): void {
 }
 
 export function playPaperRustle(): void {
+  triggerHaptic(6);
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -86,6 +105,7 @@ export function playPaperRustle(): void {
 }
 
 export function playWrongChime(): void {
+  triggerHaptic([22, 28, 22]);
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -103,6 +123,7 @@ export function playWrongChime(): void {
 }
 
 export function playDiscoveryChord(): void {
+  triggerHaptic([14, 36, 22]);
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -124,6 +145,7 @@ export function playDiscoveryChord(): void {
 }
 
 export function playFragmentFanfare(): void {
+  triggerHaptic([18, 35, 18, 35, 32]);
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime;

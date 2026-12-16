@@ -1,112 +1,99 @@
-# OUR SECRET TREASURE — AI Agent & Phase Roadmap Guide
+# AGENTS.md — OUR SECRET TREASURE
 
-> **Read this file first.** It is the single source of truth for any AI coding agent (ChatGPT/Codex, Antigravity, Claude Code, Cursor, etc.) or engineer continuing work on **OUR SECRET TREASURE**.
-
----
-
-## 1. Project Overview & Locked Product Requirements
-
-**OUR SECRET TREASURE** is a private romantic vintage nautical treasure-hunting web app for two people:
-
-- **Player:** Mie (iPhone-first mobile web experience, plus desktop).
-- **Game Master:** Her partner (desktop & mobile control dashboard).
-- **Aesthetic:** Premium vintage nautical adventure (inspired by *Sea of Thieves* world immersion — antique parchment, dark forest green, antique gold, sepia photography, brass compass, crimson wax seals, warm lantern glow, drifting sea fog). **Never** revert to generic SaaS cards or quiz forms.
-- **Difficulty & Target Pacing:** Hard (~45 minutes target, no forced fail timer).
-- **Access:** Private URL (`/hunt/:slug`) + passphrase.
-- **Structure:** 3 Chapters → 12 Data-Driven Memory Crafting Trials → 3 Collectible Map Fragments → Interactive Map Assembly → Sealed Final Sanctuary → Secret Romantic Date Invitation (Phase 4).
-- **Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Supabase (PostgreSQL 17 with `FORCE RLS`, GoTrue Auth, PostgREST, Realtime, Private Storage).
+> **Read `AGENTS.md` and `PROJECT_STATUS.md` before modifying any code.**  
+> All AI coding agents (Antigravity, Codex, Claude Code, Cursor, etc.) MUST inspect existing implementations before creating new components, hooks, tables, or RPCs.
 
 ---
 
-## 2. Phase Roadmap & Current Status
+## 1. Project Purpose
 
-### Phase 1 — Foundation, Auth, Security & Realtime — ✅ COMPLETED (`39/39 PASS`)
-- Project scaffolding, vintage nautical design system, and Supabase local stack.
-- Private URL gate (`/hunt/:slug`) + passphrase authentication and role separation (`player` vs `game_master`).
-- `FORCE RLS` vaults (`puzzle_secrets`, `game_session_secrets`, `treasure_locations`, `final_invitations`, `puzzle_hints`, `easter_eggs`, `gm_audit_logs`), role-escalation trigger defense, private Storage buckets (`memories`, `map-fragments`, `letters`), and live Supabase Realtime.
-- Migration: `supabase/migrations/20261216000001_phase1_foundation.sql`.
-- Verification: `npm run verify:phase1`.
+**OUR SECRET TREASURE** is a private romantic vintage nautical treasure-hunting web application for two people — **Mie** (Player, iPhone-first mobile browser) and **her partner** (Game Master / Content Owner).
 
-### Phase 2 — Game Engine — ✅ COMPLETED (`44/44 PASS`)
-- 3 Chapters (*The First Footprint*, *The Lost Memories*, *The Little Things*), 12 trials, progressive 3-tier hints, server-side `submit_puzzle_answer`, idempotent map fragment awards, persistent progress across refreshes/re-logins, and basic GM content management RPCs.
-- Migrations: `20261216000002_phase2_game_engine.sql`, `20261216000003_phase2_workspace_debounce.sql`.
-- Verification: `npm run verify:phase2`.
+- **Creative Direction:** Premium vintage nautical adventure (*Sea of Thieves*-inspired world immersion: antique parchment, weathered oak, dark forest green, antique gold, sepia photography, brass compass, crimson wax seals, warm lantern glow, drifting sea fog). Never revert to generic SaaS cards or quiz forms.
+- **Autonomy:** The entire player experience MUST be playable and solvable independently without requiring the administrator to be online.
 
-### Adventure UI Redesign — ✅ COMPLETED
-- Replaced dashboard-style UI with 3 immersive environments: **Captain's Cabin** (`CaptainsCabinScene.tsx`), **Illustrated Nautical World Map** (`NauticalWorldMap.tsx`), and **Twilight Harbor Cove** (`ChapterPlayPage.tsx`), plus **Compass Nav Dock** (`CompassNavDock.tsx`) and synthesized Web Audio (`src/lib/sound.ts`).
+## 2. Technology Stack
 
-### Phase 3 — Living World & Memory Crafting Engine + Final Audit — ✅ COMPLETED (`57/57 PASS`)
-- **Living World:** Touch pan/pinch-to-zoom nautical map with normalized coordinates, 12 discoverable landmarks, authoritative fog-of-war, **Moving Treasure** mechanic (every valid wrong answer relocates the fictional treasure marker without touching real GM locations), 3 physical map fragments with Leather Satchel inspection, server-validated Map Assembly (`MapAssemblyModal.tsx`), **Sealed Final Sanctuary** (`final_invitations` remains 100% RLS-blocked), 5 optional hidden discovery types (`HiddenDiscoveryModal.tsx`), and deduplicated chronological Captain's Journal.
-- **Memory Crafting Engine:** Non-verbal, point-and-click escape room (`MemoryCraftingWorkbench.tsx` + `CraftingArtGlyph.tsx`) supporting 5 composable primitives (`COLLECT`, `COMBINE`, `PLACE`, `SEQUENCE`, `CONNECT`) and multi-primitive trials (Trial 12: `COLLECT + COMBINE + PLACE`).
-- **Data-Driven Content & Asset Registry:** `asset_registry` and `crafting_items` tables (direct Player `SELECT` blocked by RLS; scoped per-scene loading via `player_get_puzzle_workspace`), validated JSON content package format (`src/lib/contentPackage.ts`, `npm run validate:content`, `content/demo-package-v1.json`, `content/alt-demo-package-v1.json`, `docs/CONTENT_IMPORT_FORMAT.md`), and zero-code swap RPC (`gm_apply_crafting_puzzle_config`).
-- **Final Audit Hardening:** Server-side `assert_crafting_action_valid` rejects forged/cross-scene/duplicate/incomplete payloads with zero relocation penalty; all 36 `[DEMO]` progressive hints aligned to crafting trials; `<MotionConfig reducedMotion="user">` enabled; `36px` mobile touch targets verified across `375×667`, `390×844`, `430×932`, and `1280×800` with zero horizontal overflow.
-- Migrations: `20261216000004_phase3_living_world.sql`, `20261216000005_phase3_memory_crafting.sql`, `20261216000006_phase3_final_audit.sql`.
-- Verification: `npm run verify:phase3` + full audit report in `PHASE3_FINAL_AUDIT.md`.
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion, React Router, Lucide Icons
+- **Backend:** Supabase (PostgreSQL 17 with `FORCE ROW LEVEL SECURITY`, GoTrue Auth, PostgREST, Realtime, Private Storage)
+- **Tooling:** `oxlint`, `tsc -b`, `tsx`
 
----
+## 3. Repository Structure
 
-### Phase 4 — Final Sanctuary Reveal, Live GM Control Center & Personal Content Import — ⏳ NEXT (NOT STARTED)
-
-Execute Phase 4 in this recommended order:
-
-1. **Final Sanctuary Unlock & Secret Romantic Date Invitation Reveal**
-   - Build the final server-validated sanctuary challenge / unlock gate (accessible **only** after all 3 chapters are completed and `final_map_assembled = true`).
-   - Add an authoritative server-side unlock transition that sets `invitation_unlocked = true` (or GM-triggered release) so RLS exposes `final_invitations` **only** once legitimately unlocked.
-   - Design a cinematic vintage parchment + wax-seal invitation reveal experience (date, time, venue, dress code, personal letter, RSVP/keepsake view) with zero prior leakage.
-2. **Real-Time Game Master Live Control Center**
-   - Extend `GameMasterDashboardPage.tsx` with live expedition telemetry (current chapter/trial, wrong attempts, fictional treasure spot, hints used, discovered landmarks/easter eggs).
-   - Live GM interventions over Supabase Realtime: send romantic whispers/dispatches, approve/push custom hints, trigger hidden easter eggs/memories on demand, pause/resume or reset test sessions safely.
-3. **Personal Content & Asset Import Workflow**
-   - Build a GM import UI (or CLI + UI flow) using `validateContentPackage` + `gm_apply_crafting_puzzle_config` + private Supabase Storage uploads so the owner can replace all `[DEMO]` placeholder trials, hints, photos, audio memories, and final invitation details without editing source code.
-4. **Phase 4 Verification, Physical iPhone Safari QA & Production Deployment**
-   - Create `npm run verify:phase4` while preserving 100% of `verify:phase1` (39/39), `verify:phase2` (44/44), and `verify:phase3` (57/57).
-   - Test on a physical iPhone Safari browser (gestures, safe areas, audio unlock, Realtime reconnect).
-   - Deploy to production Supabase + hosting **only** with explicit owner approval and real credentials.
-
----
-
-## 3. Non-Negotiable Engineering & Security Rules
-
-1. **Additive Migrations Only:** Never reset or destructively alter existing migrations (`supabase/migrations/20261216000001`–`000006`). Always add new timestamped migrations.
-2. **Single Unified Engine:** Extend `submit_puzzle_answer` and `player_get_puzzle_workspace`; do not create a parallel game engine.
-3. **Server-Side Authority & Zero Leakage:**
-   - Never expose `puzzle_secrets` (including `crafting_solution_json`), `final_invitations` (while sealed), `treasure_locations`, `game_session_secrets`, `gm_audit_logs`, or direct `crafting_items`/`asset_registry` tables to the Player.
-   - Never trust client-supplied inventory, summaries, completion flags, or rewards.
-   - Never commit `.env.local`, real personal memories, or real meeting venues into git without explicit owner approval.
-4. **KISS, DRY, YAGNI:** Keep the bundle lean (currently `dist/` 2.1 MB, entry JS 163.6 KB Brotli) and keep Game Master code route-split from Player routes.
-
----
-
-## 4. Quick Start & Verification Commands
-
-```bash
-# 1. Start local Supabase & apply migrations
-npx supabase start
-npx supabase migration up --local
-
-# 2. Seed local demo users (requires .env.local — copy from .env.example)
-npm run db:seed-users
-
-# 3. Run dev server
-npm run dev
-
-# 4. Run full quality & regression gate (baseline: 140/140 PASS)
-npm run validate:content
-npm run lint
-npm run typecheck
-npm run build
-npm run verify:phase1   # 39/39 PASS
-npm run verify:phase2   # 44/44 PASS
-npm run verify:phase3   # 57/57 PASS
+```text
+content/                 # Validated JSON content packages (demo + swap test)
+docs/                    # Product spec, roadmap, architecture, import format, dev log
+public/assets/           # Optimized vintage nautical artwork (lazy-loaded)
+scripts/                 # Seed script, content validator, Phase 1-3 verification suites
+src/
+  components/auth/       # Role-based route protection
+  components/game/       # MemoryCraftingWorkbench, CraftingArtGlyph, PuzzleRenderer, modals
+  components/gm/         # Game Master-only components (route-split)
+  components/vintage/    # Reusable parchment, brass compass, wax seal primitives
+  components/world/      # Captain's Cabin, NauticalWorldMap, CompassNavDock, Journal/Satchel
+  context/               # AuthContext
+  hooks/                 # useGameRealtime (debounced, coalesced Realtime sync)
+  lib/                   # supabase client, sound.ts (Web Audio), contentPackage.ts validator
+  pages/                 # Route-split pages (PrivateGate, PlayerExpedition, ChapterPlay, GM)
+  types/                 # Shared TypeScript interfaces
+supabase/migrations/     # Additive, version-controlled SQL migrations (000001..000006)
 ```
 
----
+## 4. Development & Verification Commands
 
-## 5. Key Reference Files
+```bash
+# Local development
+npm install
+npx supabase start
+npx supabase migration up --local
+npm run db:seed-users        # Requires .env.local (see .env.example)
+npm run dev                  # http://127.0.0.1:5173
 
-- `PHASE3_FINAL_AUDIT.md` — Latest security, bundle, gameplay, and mobile audit report.
-- `docs/CONTENT_IMPORT_FORMAT.md` — JSON schema v1.0.0 for zero-code puzzle/asset replacement.
-- `docs/ARCHITECTURE.md` — System and database architecture overview.
-- `docs/DEV_LOG.md` — Chronological development log.
-- `src/components/game/MemoryCraftingWorkbench.tsx` — Reusable 5-primitive crafting UI.
-- `src/hooks/useGameRealtime.ts` — Debounced, coalesced Realtime state hook.
+# Mandatory verification gate before committing/merging
+npm run validate:content     # JSON content package schema & solvability checks
+npm run lint                 # oxlint (0 errors, 0 warnings)
+npm run typecheck            # tsc -b --noEmit
+npm run build                # Production bundle (dist/)
+npm run verify:phase1        # Auth, FORCE RLS, role-escalation, Storage, Realtime (39/39)
+npm run verify:phase2        # Game engine, hints, fragments, persistence (44/44)
+npm run verify:phase3        # Living World, Memory Crafting, swap test, security (57/57)
+```
+
+## 5. Non-Negotiable Security Requirements
+
+1. **Server-Side Authority:** All puzzle validation (`submit_puzzle_answer`), crafting shape checks (`assert_crafting_action_valid`), hint unlocks (`request_puzzle_hint`), fragment awards, map assembly (`place_map_fragment`, `complete_map_assembly`), and treasure relocation run server-side in PostgreSQL `SECURITY DEFINER` RPCs.
+2. **Zero Secret Leakage:** Players must NEVER read `puzzle_secrets` (including `crafting_solution_json`), `game_session_secrets`, `treasure_locations`, `final_invitations` (while sealed), `puzzle_hints` (directly), `easter_eggs` (directly), `gm_audit_logs`, or direct `crafting_items` / `asset_registry` tables. Player receives scoped scene items/assets ONLY via `player_get_puzzle_workspace`.
+3. **Never Trust Client Payloads:** Ignore client-reported inventory, attempt summaries, completion flags, or rewards.
+4. **Private Storage & Clean Repo:** Keep Storage buckets `public = false`. Never commit `.env.local`, real personal photos, real meeting venues, or credentials.
+
+## 6. Code Simplicity & Data-Driven Architecture
+
+- **Follow KISS, DRY, and YAGNI.** Do not introduce new npm dependencies unless strictly justified.
+- **No Parallel Engines:** Extend `submit_puzzle_answer` and `player_get_puzzle_workspace` rather than building competing engines.
+- **No Unnecessary Refactoring:** Do not rewrite working components or split files solely to change line counts.
+- **Data- & Asset-Driven Content:** Separate `crafting_items`, `asset_registry`, public `puzzles.crafting_config_json`, and server-only `puzzle_secrets.crafting_solution_json`. Use stable IDs independent of display names and image paths so puzzles and artwork can be swapped via JSON config (`docs/CONTENT_IMPORT_FORMAT.md`) with zero code edits.
+- **Additive Migrations Only:** Never reset or edit existing applied migrations; always add a new timestamped migration.
+- **Keep Bundles Lean:** Preserve route-level `React.lazy()` splitting so Game Master code is never downloaded on Player routes.
+
+## 7. Multi-Agent Git Workflow
+
+- **Branches:**
+  - `main`: verified stable code only.
+  - `feature/*`: new feature development.
+  - `fix/*`: targeted bug fixes.
+  - `audit/*`: independent security/code/performance reviews and hardening.
+- **Rules:**
+  - Always sync (`git fetch` / `git pull --ff-only`) with the latest relevant remote branch before starting work.
+  - Use separate branches and `git worktree` when multiple agents operate concurrently.
+  - **Never** force-push or overwrite another agent's work.
+  - Require review and passing regression tests before merging substantial changes into `main`.
+  - Use clear, descriptive commit messages.
+
+## 8. Session Handoff & Status Update Rules
+
+- `PROJECT_STATUS.md` is the **single source of truth** for live project state—do not maintain conflicting status copies elsewhere.
+- Before ending any session:
+  1. Update `PROJECT_STATUS.md` (commit hash, test results, blockers, exact next task).
+  2. Record key architectural decisions in `docs/DEV_LOG.md`.
+  3. Run all relevant verification commands (`validate:content`, `lint`, `typecheck`, `build`, `verify:phase1..3`).
+  4. Commit completed work, push the working branch, and report branch name, commit hash, and next task.

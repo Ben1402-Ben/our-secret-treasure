@@ -23,16 +23,26 @@ interface SeedAccount {
   role: 'player' | 'game_master';
 }
 
+const playerPassword = process.env.SEED_PLAYER_PASSWORD;
+const gmPassword = process.env.SEED_GM_PASSWORD;
+
+if (!playerPassword || !gmPassword) {
+  console.error(
+    'Missing SEED_PLAYER_PASSWORD or SEED_GM_PASSWORD in .env.local'
+  );
+  process.exit(1);
+}
+
 const accounts: SeedAccount[] = [
   {
     email: process.env.SEED_PLAYER_EMAIL ?? 'mie@oursecrettreasure.local',
-    password: process.env.SEED_PLAYER_PASSWORD ?? 'Mie-Golden-Compass-1924!',
+    password: playerPassword,
     displayName: 'Mie',
     role: 'player',
   },
   {
     email: process.env.SEED_GM_EMAIL ?? 'gamemaster@oursecrettreasure.local',
-    password: process.env.SEED_GM_PASSWORD ?? 'GM-Cartographer-Vault-1924!',
+    password: gmPassword,
     displayName: 'Game Master',
     role: 'game_master',
   },

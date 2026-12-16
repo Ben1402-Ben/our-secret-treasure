@@ -18,7 +18,7 @@ export function GmLoginPage() {
   useEffect(() => {
     if (user && profile) {
       if (profile.role === 'game_master') {
-        navigate('/gm', { replace: true });
+        navigate('/gm/content', { replace: true });
       } else {
         navigate('/expedition', { replace: true });
       }
@@ -51,7 +51,7 @@ export function GmLoginPage() {
       return;
     }
 
-    navigate('/gm', { replace: true });
+    navigate('/gm/content', { replace: true });
   }
 
   return (

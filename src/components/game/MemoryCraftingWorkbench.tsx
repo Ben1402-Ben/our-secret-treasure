@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { CraftingArtGlyph } from './CraftingArtGlyph';
+import { PirateRewardFrame } from './PirateRewardFrame';
 import { OrnamentalDivider } from '../vintage/OrnamentalDivider';
 import { WaxSealEmblem } from '../vintage/WaxSealEmblem';
 import { playBrassClick, playPaperRustle } from '../../lib/sound';
@@ -855,6 +856,18 @@ export function MemoryCraftingWorkbench({
             )}
           </motion.div>
         )}
+
+        {/* Per-Trial Private Reward (Letter or Picture in Weathered Pirate Wooden Frame) */}
+        {isSolved &&
+          (lastResult?.trial_reward ?? workspace.trial_reward) &&
+          (lastResult?.trial_reward ?? workspace.trial_reward)!.reward_type !==
+            'none' && (
+            <div className="mb-4">
+              <PirateRewardFrame
+                reward={(lastResult?.trial_reward ?? workspace.trial_reward)!}
+              />
+            </div>
+          )}
 
         {/* =================================================================
             ACTION BAR

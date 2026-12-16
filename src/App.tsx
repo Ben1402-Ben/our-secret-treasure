@@ -67,9 +67,17 @@ export default function App() {
                 }
               />
 
-              {/* Role-Protected Game Master Dashboard */}
+              {/* Role-Protected Content Studio & Admin */}
               <Route
                 path="/gm"
+                element={
+                  <ProtectedRoute requiredRole="game_master">
+                    <GameMasterDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/gm/content"
                 element={
                   <ProtectedRoute requiredRole="game_master">
                     <GameMasterDashboardPage />

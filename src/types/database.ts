@@ -255,6 +255,15 @@ export interface CraftedReward {
   glyph_key: string;
 }
 
+export type TrialRewardType = 'none' | 'letter' | 'image';
+
+export interface TrialReward {
+  reward_type: TrialRewardType;
+  reward_title: string;
+  reward_letter_body: string | null;
+  reward_image_path: string | null;
+}
+
 export interface PuzzleWorkspaceData {
   puzzle: {
     id: string;
@@ -278,6 +287,7 @@ export interface PuzzleWorkspaceData {
     solved_at: string | null;
     success_feedback: string | null;
   };
+  trial_reward?: TrialReward | null;
   crafting_items: CraftingItem[];
   crafting_assets: AssetRegistryEntry[];
   hints_enabled: boolean;
@@ -315,6 +325,7 @@ export interface SubmitAnswerResponse {
   puzzle_status?: PuzzleStatus;
   points_awarded?: number;
   crafted_reward?: CraftedReward | null;
+  trial_reward?: TrialReward | null;
   next_puzzle_id?: string | null;
   chapter_completed?: boolean;
   unlocked_chapter_number?: number | null;
