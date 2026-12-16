@@ -570,9 +570,11 @@ export function NauticalWorldMap({
                 <Lock className="w-3.5 h-3.5" />
               </span>
               <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[#f4e2b0] bg-[#061017]/88 px-1.5 py-0.5 border border-[#c49746]/40 whitespace-nowrap">
-                {session.final_map_assembled
-                  ? 'Sanctuary • Sealed'
-                  : 'X • Sealed'}
+                {session.invitation_unlocked
+                  ? 'Sanctuary • Open'
+                  : session.final_map_assembled
+                    ? 'Open Sanctuary'
+                    : 'X • Sealed'}
               </span>
             </button>
           </div>

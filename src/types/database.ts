@@ -447,10 +447,25 @@ export interface FinalInvitation {
   venue_address: string;
   dress_code: string;
   romantic_message: string;
+  image_storage_path?: string | null;
+  is_released?: boolean;
+  invitation_mode?: 'demo' | 'real';
   rsvp_status: 'pending' | 'accepted';
   rsvp_note: string | null;
   rsvp_at: string | null;
   updated_at: string;
+}
+
+export interface InvitationContentPayload {
+  headline: string;
+  date_time_label: string;
+  venue_name: string;
+  venue_address: string;
+  dress_code: string;
+  romantic_message: string;
+  image_storage_path: string | null;
+  is_released?: boolean;
+  invitation_mode?: 'demo' | 'real';
 }
 
 export interface PuzzleAdminBundle {

@@ -15,6 +15,7 @@
     "verify:phase3": "tsx scripts/verify-phase3.ts",
     "verify:phase4": "tsx scripts/verify-phase4.ts",
     "verify:phase5": "tsx scripts/verify-phase5.ts",
+    "verify:phase6": "tsx scripts/verify-phase6.ts",
     "validate:content": "tsx scripts/validate-content-package.ts"
   },
   "dependencies": {

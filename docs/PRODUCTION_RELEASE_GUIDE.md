@@ -75,6 +75,6 @@ npm run preview -- --host 127.0.0.1 --port 4173
 
 ## 5. Pre-GitHub & Pre-Production Security Remediation
 
-- **Historical Commit `4ce6ee4` (`scripts/seed-users.ts`):** Contained two local-dev demo fallback passwords (redacted; removed from `HEAD`).
+- **Historical Commit `4ce6ee4` (`scripts/seed-users.ts`):** Contained two local-dev demo fallback passwords (redacted here and removed from `HEAD`).
   - **Mandatory Action:** Generate brand-new, high-entropy passphrases and private URL slug for production.
   - **Optional (Requires Explicit Owner Approval):** Scrub commit `4ce6ee4` with `git filter-repo` before pushing to `https://github.com/Ben1402-Ben/our-secret-treasure` if you want zero trace of old local demo strings in Git history.

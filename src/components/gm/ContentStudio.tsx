@@ -8,6 +8,7 @@ import {
   FolderOpen,
   Image as ImageIcon,
   Layers,
+  Mail,
   Package,
   Plus,
   RefreshCw,
@@ -26,6 +27,7 @@ import {
 import { CraftingArtGlyph } from '../game/CraftingArtGlyph';
 import { MemoryCraftingWorkbench } from '../game/MemoryCraftingWorkbench';
 import { ProgressiveHintsPanel } from '../game/ProgressiveHintsPanel';
+import { InvitationStudioPanel } from './InvitationStudioPanel';
 import type {
   AssetRegistryEntry,
   CraftingActionPayload,
@@ -43,7 +45,8 @@ type StudioTab =
   | 'assets'
   | 'world'
   | 'import_export'
-  | 'preview_publish';
+  | 'preview_publish'
+  | 'invitation';
 
 const ALL_PRIMITIVES: CraftingPrimitive[] = [
   'COLLECT',
@@ -709,6 +712,7 @@ export function ContentStudio({
     { id: 'world', label: 'World & Memories', icon: FolderOpen },
     { id: 'import_export', label: 'Import / Export', icon: FileJson },
     { id: 'preview_publish', label: 'Preview & Publish', icon: Eye },
+    { id: 'invitation', label: 'Final Invitation', icon: Mail },
   ];
 
   return (
@@ -2243,6 +2247,8 @@ export function ContentStudio({
           </div>
         </div>
       )}
+
+      {tab === 'invitation' && <InvitationStudioPanel sessionId={sessionId} />}
     </section>
   );
 }

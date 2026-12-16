@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
@@ -6,11 +6,13 @@ import {
   Lock,
   Map as MapIcon,
   Sparkles,
+  Unlock,
   X,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { OrnamentalDivider } from '../vintage/OrnamentalDivider';
 import { WaxSealEmblem } from '../vintage/WaxSealEmblem';
+import { FinalInvitationCard } from '../game/FinalInvitationCard';
 import {
   playBrassClick,
   playDiscoveryChord,
@@ -18,7 +20,11 @@ import {
   playPaperRustle,
   playWrongChime,
 } from '../../lib/sound';
-import type { GameSession, MapFragment } from '../../types/database';
+import type {
+  GameSession,
+  InvitationContentPayload,
+  MapFragment,
+} from '../../types/database';
 
 const SLOT_META = [
   { slot: 1, region: 'Western Harbor', crop: 'left center' },
@@ -45,8 +51,13 @@ export function MapAssemblyModal({
     null
   );
   const [busy, setBusy] = useState(false);
+  const [unsealing, setUnsealing] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [sanctuaryNotice, setSanctuaryNotice] = useState<string | null>(null);
+  const [invitation, setInvitation] = useState<InvitationContentPayload | null>(
+    null
+  );
 
   const collected = fragments.filter((f) => f.is_collected);
   const allCollected = collected.length === 3;
@@ -54,6 +65,36 @@ export function MapAssemblyModal({
     (f) => f.is_collected && f.placed_x !== null && f.placed_y !== null
   ).length;
   const isAssembled = session.final_map_assembled;
+  const activeInvitation = session.invitation_unlocked ? invitation : null;
+  const loadingInvitation =
+    open && isAssembled && session.invitation_unlocked && !activeInvitation;
+
+  // Automatically load already-unsealed invitation so Mie can revisit after refresh or re-login
+  useEffect(() => {
+    if (!open || !isAssembled || !session.invitation_unlocked) {
+      return;
+    }
+
+    let active = true;
+    (async () => {
+      const { data, error } = await supabase
+        .from('final_invitations')
+        .select(
+          'headline, date_time_label, venue_name, venue_address, dress_code, romantic_message, image_storage_path, is_released, invitation_mode'
+        )
+        .eq('session_id', session.id)
+        .maybeSingle();
+
+      if (!active) return;
+      if (!error && data) {
+        setInvitation(data as InvitationContentPayload);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [open, isAssembled, session.invitation_unlocked, session.id]);
 
   async function handlePlaceInSlot(fragmentNum: number, slotNum: number) {
     if (busy || isAssembled) return;
@@ -112,6 +153,43 @@ export function MapAssemblyModal({
     await onRefresh();
   }
 
+  async function handleOpenSanctuary() {
+    if (unsealing || !isAssembled) return;
+    setUnsealing(true);
+    setErrorMsg(null);
+    setSanctuaryNotice(null);
+
+    const { data, error } = await supabase.rpc('player_open_final_sanctuary', {
+      p_session_id: session.id,
+    });
+
+    setUnsealing(false);
+    if (error) {
+      playWrongChime();
+      setErrorMsg(error.message);
+      return;
+    }
+
+    const res = data as {
+      unlocked?: boolean;
+      released?: boolean;
+      message?: string;
+      invitation?: InvitationContentPayload;
+    } | null;
+
+    if (res?.unlocked && res.invitation) {
+      playFragmentFanfare();
+      setInvitation(res.invitation);
+      await onRefresh();
+    } else {
+      playPaperRustle();
+      setSanctuaryNotice(
+        res?.message ??
+          'The chart is complete, and the Sanctuary seal now awaits the Cartographer’s final release.'
+      );
+    }
+  }
+
   return (
     <AnimatePresence>
       {open && (
@@ -150,7 +228,9 @@ export function MapAssemblyModal({
               </p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-[#faf4e6]">
                 {isAssembled
-                  ? 'The Sealed Final Sanctuary'
+                  ? activeInvitation
+                    ? 'The Final Sanctuary — Unsealed'
+                    : 'The Final Sanctuary'
                   : 'Assemble Our Secret Chart'}
               </h2>
               <p className="mt-1 text-sm italic text-[#e7d5b5]/80">
@@ -169,57 +249,97 @@ export function MapAssemblyModal({
                 unlock the Chart Table.
               </div>
             ) : isAssembled ? (
-              /* SEALED FINAL SANCTUARY VIEW (Strictly NO real invitation info!) */
+              /* FINAL SANCTUARY VIEW — Sealed until server verifies eligibility + owner release */
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="space-y-5"
                 id="sealed-final-sanctuary-view"
               >
-                <div className="relative border-2 border-[#f6c46d]/80 overflow-hidden shadow-[0_0_45px_rgba(246,196,109,0.28)]">
-                  <img
-                    src="/assets/treasure-map.jpg"
-                    alt="Completed antique nautical treasure chart"
-                    className="w-full h-56 sm:h-72 object-cover sepia-photo"
-                  />
-                  {/* Illuminated Golden Route Toward Sealed Sanctuary */}
-                  <svg
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
-                    className="absolute inset-0 w-full h-full pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M 14 70 Q 34 45, 52 52 T 84 34"
-                      fill="none"
-                      stroke="#f6c46d"
-                      strokeWidth="1.2"
-                      strokeDasharray="2.5 1.5"
-                    />
-                  </svg>
-                  <div className="absolute right-[12%] top-[26%] flex flex-col items-center">
-                    <span className="w-10 h-10 rounded-full bg-[#72181f] border-2 border-[#f6c46d] flex items-center justify-center text-[#faf4e6] shadow-[0_0_24px_rgba(246,196,109,0.85)]">
-                      <Lock className="w-4 h-4" />
-                    </span>
-                    <span className="mt-1 bg-[#061017]/90 border border-[#f6c46d]/60 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-[#f4e2b0]">
-                      Final Sanctuary • Sealed
-                    </span>
+                {activeInvitation ? (
+                  <FinalInvitationCard invitation={activeInvitation} />
+                ) : loadingInvitation ? (
+                  <div className="p-8 text-center text-sm italic text-[#f4e2b0]">
+                    Unsealing the Sanctuary invitation…
                   </div>
-                </div>
+                ) : (
+                  <>
+                    <div className="relative border-2 border-[#f6c46d]/80 overflow-hidden shadow-[0_0_45px_rgba(246,196,109,0.28)]">
+                      <img
+                        src="/assets/treasure-map.jpg"
+                        alt="Completed antique nautical treasure chart"
+                        className="w-full h-56 sm:h-72 object-cover sepia-photo"
+                      />
+                      {/* Illuminated Golden Route Toward Final Sanctuary */}
+                      <svg
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M 14 70 Q 34 45, 52 52 T 84 34"
+                          fill="none"
+                          stroke="#f6c46d"
+                          strokeWidth="1.2"
+                          strokeDasharray="2.5 1.5"
+                        />
+                      </svg>
+                      <div className="absolute right-[12%] top-[26%] flex flex-col items-center">
+                        <span className="w-10 h-10 rounded-full bg-[#72181f] border-2 border-[#f6c46d] flex items-center justify-center text-[#faf4e6] shadow-[0_0_24px_rgba(246,196,109,0.85)]">
+                          <Lock className="w-4 h-4" />
+                        </span>
+                        <span className="mt-1 bg-[#061017]/90 border border-[#f6c46d]/60 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-[#f4e2b0]">
+                          Final Sanctuary • Sealed
+                        </span>
+                      </div>
+                    </div>
 
-                <div className="parchment-sheet brass-double-frame p-5 sm:p-6 text-center">
-                  <div className="relative z-10 flex flex-col items-center">
-                    <WaxSealEmblem size="sm" />
-                    <p className="mt-3 text-[16px] sm:text-[17px] italic text-[#261b11] leading-relaxed max-w-lg">
-                      “Three fragments. Three chapters. One forgotten
-                      destination. The chart is complete, but the sanctuary
-                      still holds one final secret.”
-                    </p>
-                    <p className="mt-2.5 text-xs uppercase tracking-[0.2em] text-[#72181f] font-semibold">
-                      Sanctuary Entrance Sealed • Awaiting Final Phase Unsealing
-                    </p>
-                  </div>
-                </div>
+                    <div className="parchment-sheet brass-double-frame p-5 sm:p-6 text-center">
+                      <div className="relative z-10 flex flex-col items-center">
+                        <WaxSealEmblem size="sm" />
+                        <p className="mt-3 text-[16px] sm:text-[17px] italic text-[#261b11] leading-relaxed max-w-lg">
+                          “Three fragments. Three chapters. One forgotten
+                          destination. The chart is complete, and the sovereign
+                          seal now waits for your hand.”
+                        </p>
+
+                        <button
+                          id="unseal-sanctuary-btn"
+                          type="button"
+                          disabled={unsealing}
+                          onClick={() => void handleOpenSanctuary()}
+                          className="mt-4 btn-brass rounded-sm py-3 px-6 font-display text-sm sm:text-base font-bold uppercase tracking-[0.14em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                        >
+                          <Unlock className="w-4 h-4" />
+                          <span>
+                            {unsealing
+                              ? 'Breaking Sovereign Wax Seal…'
+                              : 'Break the Sovereign Wax Seal'}
+                          </span>
+                        </button>
+
+                        {sanctuaryNotice && (
+                          <p
+                            id="sanctuary-awaiting-release-note"
+                            className="mt-3 text-xs sm:text-sm italic text-[#72181f] font-medium max-w-md"
+                          >
+                            {sanctuaryNotice}
+                          </p>
+                        )}
+
+                        {errorMsg && (
+                          <p
+                            role="alert"
+                            className="mt-3 text-xs sm:text-sm text-[#72181f] font-semibold"
+                          >
+                            {errorMsg}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                )}
               </motion.div>
             ) : (
               /* INTERACTIVE 3-SLOT CHART ASSEMBLY WORKBENCH */
