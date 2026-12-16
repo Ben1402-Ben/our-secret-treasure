@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "alt-botanical-sachet-v1",
+  "title": "Botanical Keepsake Sachet — Zero-Code Swap Verification Package [Demo]",
+  "is_demo": true,
+  "assets": [
+    {
+      "asset_id": "bg_botanical_table",
+      "asset_type": "environment_bg",
+      "url": "/assets/sepia-keepsake.jpg",
+      "glyph_key": "photo",
+      "alt_text": "Candlelit keepsake table",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_dried_lavender",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "flower",
+      "alt_text": "Sprig of dried lavender",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_pressed_rose",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "leaf",
+      "alt_text": "Pressed crimson rose petal",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_linen_pouch",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "pouch",
+      "alt_text": "Hand-stitched linen sachet pouch",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_sea_pebble",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "anchor",
+      "alt_text": "Heavy harbor pebble decoy",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_botanical_sachet",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "sachet",
+      "alt_text": "Fragrant Botanical Sachet Memory",
+      "is_demo": true
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dried_lavender",
+      "display_name": "Dried Lavender Sprig",
+      "description": "Soft violet blossoms pressed inside a diary page.",
+      "asset_id": "art_dried_lavender",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "pressed_rose",
+      "display_name": "Pressed Rose Petal",
+      "description": "A velvety petal saved from an unforgettable bouquet.",
+      "asset_id": "art_pressed_rose",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "linen_pouch",
+      "display_name": "Linen Keepsake Pouch",
+      "description": "Hand-sewn cream pouch tied with crimson twine.",
+      "asset_id": "art_linen_pouch",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "sea_pebble",
+      "display_name": "Harbor Slate Pebble",
+      "description": "Smooth sea stone—too heavy for a fragrant sachet.",
+      "asset_id": "art_sea_pebble",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "botanical_sachet_memory",
+      "display_name": "Botanical Sachet Memory [Demo]",
+      "description": "Lavender and rose sealed in linen—a gentle scent that brings the evening rushing back.",
+      "asset_id": "art_botanical_sachet",
+      "is_crafted_reward": true,
+      "is_demo": true
+    }
+  ],
+  "puzzles": [
+    {
+      "puzzle_number": 1,
+      "title": "The Pressed Botanical Sachet",
+      "prompt": "[DEMO SWAP] Gather dried flowers and linen to seal a fragrant keepsake sachet.",
+      "crafting_config": {
+        "primitives": ["COLLECT", "COMBINE"],
+        "scene_bg_asset_id": "bg_botanical_table",
+        "objective_hint": "Find three botanical keepsakes on the candlelit table and combine them into a scented sachet.",
+        "scene_objects": [
+          { "id": "obj_lav", "item_id": "dried_lavender", "x": 22, "y": 58 },
+          { "id": "obj_rose", "item_id": "pressed_rose", "x": 50, "y": 40 },
+          { "id": "obj_pouch", "item_id": "linen_pouch", "x": 78, "y": 64 },
+          { "id": "obj_pebble", "item_id": "sea_pebble", "x": 35, "y": 75 }
+        ],
+        "combine_slots": 3,
+        "reward_item_id": "botanical_sachet_memory"
+      },
+      "crafting_solution": {
+        "recipe_item_ids": ["dried_lavender", "pressed_rose", "linen_pouch"]
+      }
+    }
+  ]
+}

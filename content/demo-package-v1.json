@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "demo-nautical-memories-v1",
+  "title": "Our Secret Treasure — Demo Memory Crafting Package",
+  "is_demo": true,
+  "assets": [
+    {
+      "asset_id": "bg_cabin_desk",
+      "asset_type": "environment_bg",
+      "url": "/assets/cabin-desk.jpg",
+      "glyph_key": "cabin",
+      "alt_text": "Lantern-lit oak captain desk",
+      "is_demo": true
+    },
+    {
+      "asset_id": "bg_island_cove",
+      "asset_type": "environment_bg",
+      "url": "/assets/island-cove.jpg",
+      "glyph_key": "cove",
+      "alt_text": "Twilight harbor cove",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_coffee_beans",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "coffee_beans",
+      "alt_text": "Roasted coffee beans pouch",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_hot_water",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "kettle",
+      "alt_text": "Steaming brass kettle",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_empty_cup",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "cup",
+      "alt_text": "Vintage porcelain cup",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_decoy_spice",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "leaf",
+      "alt_text": "Dried cinnamon bark",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_brewed_coffee",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "coffee_memory",
+      "alt_text": "Warm brewed coffee memory",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_water_bucket",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "waves",
+      "alt_text": "Weathered seawater bucket",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_beach_sand",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "sand",
+      "alt_text": "Vial of golden beach sand",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_seashell",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "shell",
+      "alt_text": "Spiral ocean seashell",
+      "is_demo": true
+    },
+    {
+      "asset_id": "art_ocean_memory",
+      "asset_type": "item_art",
+      "url": null,
+      "glyph_key": "ocean_memory",
+      "alt_text": "Crystallized Ocean Memory",
+      "is_demo": true
+    }
+  ],
+  "items": [
+    {
+      "item_id": "coffee_beans",
+      "display_name": "Roasted Coffee Beans",
+      "description": "A small burlap pouch fragrant with freshly roasted beans.",
+      "asset_id": "art_coffee_beans",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "hot_water",
+      "display_name": "Steaming Brass Kettle",
+      "description": "Kettle warmed over the cabin oil lamp.",
+      "asset_id": "art_hot_water",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "empty_cup",
+      "display_name": "Empty Porcelain Cup",
+      "description": "A delicate antique cup waiting to be filled.",
+      "asset_id": "art_empty_cup",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "cinnamon_bark",
+      "display_name": "Dried Cinnamon Bark",
+      "description": "A tempting spice stick—not part of the pure brew.",
+      "asset_id": "art_decoy_spice",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "brewed_coffee",
+      "display_name": "Coffee Memory [Demo]",
+      "description": "A warm cup of coffee rises in fragrant steam—the spark of our first unhurried conversation.",
+      "asset_id": "art_brewed_coffee",
+      "is_crafted_reward": true,
+      "is_demo": true
+    },
+    {
+      "item_id": "water_bucket",
+      "display_name": "Seawater Bucket",
+      "description": "Weathered oak pail filled with cool tidewater.",
+      "asset_id": "art_water_bucket",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "beach_sand",
+      "display_name": "Golden Sand Vial",
+      "description": "Fine shore sand sealed with cork.",
+      "asset_id": "art_beach_sand",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "seashell",
+      "display_name": "Spiral Seashell",
+      "description": "Holds the faint hush of waves inside its pearled coil.",
+      "asset_id": "art_seashell",
+      "is_crafted_reward": false,
+      "is_demo": true
+    },
+    {
+      "item_id": "ocean_memory",
+      "display_name": "Ocean Memory [Demo]",
+      "description": "Waves, shore, and shell converge into a shimmering coastal keepsake.",
+      "asset_id": "art_ocean_memory",
+      "is_crafted_reward": true,
+      "is_demo": true
+    }
+  ],
+  "puzzles": [
+    {
+      "puzzle_number": 1,
+      "title": "Where Our Story Began",
+      "prompt": "[DEMO] Brew the warm cup that sparked our first unhurried conversation.",
+      "crafting_config": {
+        "primitives": ["COLLECT", "COMBINE"],
+        "scene_bg_asset_id": "bg_cabin_desk",
+        "objective_hint": "Search the lantern-lit desk for three brewing ingredients, then combine them in the crafting tray.",
+        "scene_objects": [
+          { "id": "obj_beans", "item_id": "coffee_beans", "x": 20, "y": 64 },
+          { "id": "obj_water", "item_id": "hot_water", "x": 46, "y": 36 },
+          { "id": "obj_cup", "item_id": "empty_cup", "x": 76, "y": 62 },
+          { "id": "obj_spice", "item_id": "cinnamon_bark", "x": 68, "y": 28 }
+        ],
+        "combine_slots": 3,
+        "reward_item_id": "brewed_coffee"
+      },
+      "crafting_solution": {
+        "recipe_item_ids": ["coffee_beans", "hot_water", "empty_cup"]
+      }
+    },
+    {
+      "puzzle_number": 5,
+      "title": "The First Escape Together",
+      "prompt": "[DEMO] Combine three coastal elements to awaken the Ocean Memory.",
+      "crafting_config": {
+        "primitives": ["COLLECT", "COMBINE"],
+        "scene_bg_asset_id": "bg_island_cove",
+        "objective_hint": "Gather three coastal elements along Crescent Cove and combine them to awaken the Ocean Memory.",
+        "scene_objects": [
+          { "id": "obj_bucket", "item_id": "water_bucket", "x": 22, "y": 66 },
+          { "id": "obj_sand", "item_id": "beach_sand", "x": 54, "y": 74 },
+          { "id": "obj_shell", "item_id": "seashell", "x": 78, "y": 56 }
+        ],
+        "combine_slots": 3,
+        "reward_item_id": "ocean_memory"
+      },
+      "crafting_solution": {
+        "recipe_item_ids": ["water_bucket", "beach_sand", "seashell"]
+      }
+    }
+  ]
+}

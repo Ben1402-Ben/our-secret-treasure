@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nautical & Heritage Palette */
+  --color-ocean-950: #061017;
+  --color-ocean-900: #0b1c26;
+  --color-ocean-800: #132d3b;
+  --color-ocean-700: #1d4252;
+
+  --color-forest-950: #091611;
+  --color-forest-900: #10241c;
+  --color-forest-800: #173327;
+  --color-forest-700: #224737;
+
+  --color-timber-950: #160e08;
+  --color-timber-900: #24170e;
+  --color-timber-800: #382416;
+  --color-timber-700: #4f3420;
+
+  --color-parchment-50: #faf4e6;
+  --color-parchment-100: #f3e8d2;
+  --color-parchment-200: #e7d5b5;
+  --color-parchment-300: #d5bc92;
+  --color-parchment-400: #bda070;
+
+  --color-ink-950: #1a1109;
+  --color-ink-900: #261b11;
+  --color-ink-700: #493624;
+  --color-ink-500: #72583f;
+  --color-ink-400: #91765a;
+
+  --color-gold-200: #f4e2b0;
+  --color-gold-300: #e3c178;
+  --color-gold-400: #d4aa58;
+  --color-gold-500: #c49746;
+  --color-gold-600: #9f7730;
+  --color-gold-700: #785720;
+
+  --color-lantern-400: #f6c46d;
+  --color-lantern-500: #e59e40;
+
+  --color-wax-400: #b2343d;
+  --color-wax-500: #8f222a;
+  --color-wax-600: #72181f;
+  --color-wax-800: #480d12;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-serif);
+    background-color: var(--color-ocean-950);
+    color: var(--color-parchment-100);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(19, 45, 59, 0.72) 0%, rgba(6, 16, 23, 0.98) 74%),
+      var(--color-ocean-950);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.025em;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* ======================== ADVENTURE ARTIFACT SURFACES ======================== */
+
+/* Aged Deckle-Edge Handwritten Parchment Sheet (NOT a SaaS card!) */
+.parchment-sheet {
+  position: relative;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 251, 240, 0.92) 0%, transparent 46%),
+    radial-gradient(circle at 86% 88%, rgba(182, 146, 92, 0.38) 0%, transparent 56%),
+    radial-gradient(circle at 50% 50%, rgba(244, 232, 206, 0.96) 0%, rgba(226, 206, 170, 0.98) 100%);
+  color: var(--color-ink-900);
+  box-shadow:
+    0 28px 64px -16px rgba(0, 0, 0, 0.82),
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(120, 87, 32, 0.48),
+    inset 0 0 54px rgba(122, 84, 38, 0.22);
+}
+
+.parchment-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Weathered Brass & Dark Slate Cipher Tablet (for LOGIC_PUZZLE) */
+.brass-cipher-tablet {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(229, 158, 64, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 80% 90%, rgba(19, 45, 59, 0.45) 0%, transparent 55%),
+    linear-gradient(165deg, #162328 0%, #0d171c 55%, #091115 100%);
+  color: var(--color-parchment-100);
+  box-shadow:
+    0 28px 64px -14px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1.5px rgba(196, 151, 70, 0.46),
+    inset 0 0 36px rgba(0, 0, 0, 0.65);
+}
+
+/* Vintage Weathered Timber Ledger Strip (Cabin & HUD Dock) */
+.timber-dock {
+  background:
+    linear-gradient(180deg, rgba(44, 28, 17, 0.94) 0%, rgba(24, 15, 9, 0.97) 100%);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(227, 193, 120, 0.35),
+    inset 0 0 0 1px rgba(159, 119, 48, 0.38);
+}
+
+/* Vintage Sepia Postcard / Memorabilia Sheet (for PERSONAL_MEMORY) */
+.sepia-postcard {
+  position: relative;
+  background:
+    radial-gradient(circle at 25% 18%, rgba(255, 249, 236, 0.92) 0%, transparent 50%),
+    linear-gradient(160deg, #f3e6cc 0%, #e4cfa9 100%);
+  color: var(--color-ink-900);
+  box-shadow:
+    0 24px 54px -14px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(120, 87, 32, 0.45),
+    inset 0 0 42px rgba(114, 79, 36, 0.22);
+}
+
+/* Ink Baseline Input (Handwritten feel on parchment — replaces rectangular SaaS input) */
+.ink-line-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(114, 88, 63, 0.55);
+  color: var(--color-ink-950);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: border-color 180ms ease;
+}
+
+.ink-line-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-wax-600);
+}
+
+.ink-line-input-dark {
+  background: rgba(6, 16, 23, 0.65);
+  border: 1px solid rgba(196, 151, 70, 0.45);
+  color: var(--color-gold-200);
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ink-line-input-dark:focus {
+  outline: none;
+  border-color: var(--color-lantern-400);
+  box-shadow: 0 0 0 3px rgba(229, 158, 64, 0.22);
+}
+
+/* ======================== ATMOSPHERIC ANIMATIONS ======================== */
+
+@keyframes lanternFlicker {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  35% { opacity: 0.78; transform: scale(1.03); }
+  62% { opacity: 0.58; transform: scale(0.98); }
+  82% { opacity: 0.74; transform: scale(1.02); }
+}
+
+@keyframes fogDriftSlow {
+  0% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.72; }
+  50% { transform: translate3d(4%, -2%, 0) scale(1.06); opacity: 0.88; }
+  100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.72; }
+}
+
+@keyframes emberFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.45; }
+  100% { transform: translate3d(18px, -72px, 0) scale(1.1); opacity: 0; }
+}
+
+@keyframes beaconPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.38); opacity: 0.25; }
+}
+
+.lantern-glow {
+  animation: lanternFlicker 5.4s ease-in-out infinite;
+}
+
+.fog-drift {
+  animation: fogDriftSlow 11s ease-in-out infinite;
+}
+
+.ember-mote {
+  animation: emberFloat var(--ember-dur, 9s) ease-in-out var(--ember-delay, 0s) infinite;
+}
+
+.beacon-ring {
+  animation: beaconPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-glow, .fog-drift, .ember-mote, .beacon-ring {
+    animation: none;
+  }
+}
+
+/* ======================== LEGACY / GM DASHBOARD SURFACES (PRESERVED) ======================== */
+
+.parchment-surface {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(196, 169, 125, 0.35) 0%, transparent 55%),
+    linear-gradient(165deg, #f7f0e1 0%, #f1e5ce 52%, #e6d5b7 100%);
+  color: var(--color-ink-900);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.65),
+    0 4px 16px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px rgba(143, 109, 46, 0.38),
+    inset 0 0 42px rgba(138, 102, 54, 0.16);
+}
+
+.velvet-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(199, 160, 82, 0.08) 0%, transparent 50%),
+    linear-gradient(175deg, rgba(20, 42, 34, 0.95) 0%, rgba(11, 24, 21, 0.98) 100%);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(199, 160, 82, 0.24),
+    inset 0 1px 0 rgba(241, 223, 169, 0.14);
+}
+
+.brass-double-frame {
+  position: relative;
+}
+
+.brass-double-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid rgba(166, 128, 56, 0.34);
+}
+
+.btn-wax {
+  background: linear-gradient(180deg, #9b262f 0%, #761a21 65%, #581117 100%);
+  color: #faf5ea;
+  box-shadow:
+    0 10px 24px -6px rgba(72, 13, 18, 0.78),
+    inset 0 1px 0 rgba(255, 224, 210, 0.28),
+    inset 0 0 0 1px rgba(226, 194, 122, 0.36);
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-wax:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.btn-wax:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-brass {
+  background: linear-gradient(180deg, #dfb86b 0%, #b78d3e 65%, #8c6725 100%);
+  color: #191109;
+  box-shadow:
+    0 10px 24px -8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 246, 214, 0.52),
+    inset 0 0 0 1px rgba(255, 238, 185, 0.28);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.btn-brass:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.btn-brass:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.input-parchment {
+  background: rgba(255, 251, 242, 0.8);
+  color: var(--color-ink-900);
+  border: 1px solid rgba(127, 95, 36, 0.42);
+  box-shadow: inset 0 2px 5px rgba(55, 38, 20, 0.08);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.input-parchment:focus {
+  outline: none;
+  background: #fffdf8;
+  border-color: var(--color-gold-600);
+  box-shadow: 0 0 0 3px rgba(199, 160, 82, 0.24);
+}
+
+.input-velvet {
+  background: rgba(8, 18, 20, 0.76);
+  color: var(--color-parchment-100);
+  border: 1px solid rgba(199, 160, 82, 0.34);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-velvet:focus {
+  outline: none;
+  border-color: var(--color-gold-400);
+  box-shadow: 0 0 0 3px rgba(199, 160, 82, 0.18);
+}
+
+.sepia-photo {
+  filter: sepia(0.24) contrast(1.04) saturate(0.92);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061017;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 151, 70, 0.38);
+  border-radius: 999px;
+}
